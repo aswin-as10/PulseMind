@@ -13,8 +13,7 @@ import {
   Tooltip, ResponsiveContainer
 } from 'recharts'
 import { useAuth } from '../context/AuthContext'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+import { API } from '../config'
 
 function RiskBadge({ level }) {
   return <span className={`badge badge-${level}`}>{level}</span>

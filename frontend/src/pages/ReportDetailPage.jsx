@@ -6,8 +6,7 @@ import jsPDF from 'jspdf'
 import axios from 'axios'
 import { ArrowLeft, Download, Calendar, AlertTriangle, CheckCircle, Activity, Brain, Loader } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+import { API } from '../config'
 
 const LABELS = {
   age: 'Age', sex: 'Sex', cp: 'Chest Pain Type', trestbps: 'Resting BP (mm Hg)',

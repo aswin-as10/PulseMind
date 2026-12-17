@@ -49,7 +49,7 @@ class ClinicalFeaturesInput(BaseModel):
     slope: float = Field(..., ge=0, le=3)
     ca: float = Field(..., ge=0, le=4)
     thal: float = Field(..., ge=0, le=7)
-    patientNote: str = ""
+    patientNote: Optional[str] = ""
     patientInfo: dict[str, Any] = Field(default_factory=dict)
 
     def to_feature_dict(self) -> dict[str, float]:

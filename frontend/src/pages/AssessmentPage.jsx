@@ -9,8 +9,7 @@ import {
   FilePlus, Layers, ChevronDown, ChevronUp
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+import { API } from '../config'
 
 // ─── Plain-English tooltip text for each field ──────────────────────────────
 const FIELD_TOOLTIPS = {
@@ -544,6 +543,11 @@ export default function AssessmentPage() {
   const navigate = useNavigate()
   const { user }  = useAuth()
 
+  // Wake up Render free-tier backend while user completes the assessment
+  useEffect(() => {
+    axios.get(`${API}/api/health`, { timeout: 65000 }).catch(() => {})
+  }, [])
+
   const set = (k, v) => setForm(f => ({ ...f, [k]: parseFloat(v) }))
 
   const handleRAGExtracted = (data) => {
@@ -557,11 +561,14 @@ export default function AssessmentPage() {
   const submit = async () => {
     setLoading(true); setError('')
     try {
-      const res = await axios.post(`${API}/api/predict`, { ...form, patientNote: note }, { timeout: 20000 })
+      const res = await axios.post(`${API}/api/predict`, { ...form, patientNote: note }, { timeout: 90000 })
       sessionStorage.setItem('xai_result', JSON.stringify({ ...res.data, inputData: form }))
       navigate('/results')
     } catch (e) {
-      setError(e?.response?.data?.error || 'Prediction failed. Please check the backend is running.')
+      const msg = e?.response?.data?.error
+        || (e?.code === 'ECONNABORTED' ? 'Server took too long to respond (waking up). Please click Get My Risk Score again.' : null)
+        || 'Prediction failed. Please check the backend is running.'
+      setError(msg)
     }
     setLoading(false)
   }

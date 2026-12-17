@@ -198,7 +198,7 @@ def predict(
             risk_level=prediction_out["risk_level"],
             shap_values=prediction_out["shap_values"],
             explanation=prediction_out["explanation"],
-            patient_note=payload.patientNote,
+            patient_note=payload.patientNote or "",
         )
         current_user.report_count += 1
         db.add(report)

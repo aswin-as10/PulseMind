@@ -55,7 +55,10 @@ def get_optional_user(
 ) -> Optional[User]:
     if not credentials or not credentials.credentials:
         return None
-    user_id = _decode_user_id(credentials.credentials)
+    try:
+        user_id = _decode_user_id(credentials.credentials)
+    except HTTPException:
+        return None
     return db.get(User, user_id)
 
 
