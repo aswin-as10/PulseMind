@@ -28,7 +28,6 @@ export default function Navbar() {
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/assess', label: 'Assessment' },
-    { to: '/about', label: 'About' },
   ]
 
   return (

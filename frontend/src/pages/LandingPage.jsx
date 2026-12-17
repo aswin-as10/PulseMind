@@ -353,7 +353,7 @@ export default function LandingPage() {
               "Dil se, Dil tak"
             </p>
             <div className="flex gap-5 text-sm text-slate-500">
-              {[['/', 'Home'], ['/assess', 'Assess'], ['/about', 'About']].map(([to, label]) => (
+              {[['/', 'Home'], ['/assess', 'Assess']].map(([to, label]) => (
                 <Link key={to} to={to} className="hover:text-slate-300 transition-colors">{label}</Link>
               ))}
             </div>

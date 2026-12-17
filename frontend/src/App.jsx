@@ -8,7 +8,6 @@ import RegisterPage     from './pages/RegisterPage'
 import DashboardPage    from './pages/DashboardPage'
 import AssessmentPage   from './pages/AssessmentPage'
 import ResultsPage      from './pages/ResultsPage'
-import AboutPage        from './pages/AboutPage'
 import ReportDetailPage from './pages/ReportDetailPage'
 
 function ProtectedRoute({ children }) {
@@ -40,7 +39,6 @@ export default function App() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/"        element={<LandingPage />} />
-          <Route path="/about"   element={<AboutPage />} />
           <Route path="/assess"  element={<AssessmentPage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/login"   element={<GuestRoute><LoginPage /></GuestRoute>} />
