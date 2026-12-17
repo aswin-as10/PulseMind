@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Heart, Mail, Lock, Eye, EyeOff, User, ArrowRight, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Activity, Eye, EyeOff, ArrowRight, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 const STEPS = ['Account', 'Personal', 'Medical']
 
 const slideVariants = {
-  enter: d => ({ x: d > 0 ? 30 : -30, opacity: 0 }),
+  enter: d => ({ x: d > 0 ? 28 : -28, opacity: 0 }),
   center: { x: 0, opacity: 1 },
-  exit:  d => ({ x: d > 0 ? -30 : 30, opacity: 0 }),
+  exit:  d => ({ x: d > 0 ? -28 : 28, opacity: 0 }),
 }
 
 export default function RegisterPage() {
@@ -39,15 +39,15 @@ export default function RegisterPage() {
 
   const field = (name, label, type = 'text', placeholder = '', props = {}) => (
     <div>
-      <label className="block text-xs font-semibold text-slate-700 mb-1.5">{label}</label>
+      <label className="block text-xs font-semibold text-slate-300 mb-1.5">{label}</label>
       <input name={name} type={type} value={form[name]} onChange={handle}
         placeholder={placeholder} className="field" {...props} />
     </div>
   )
 
-  const select = (name, label, options, required = false) => (
+  const select = (name, label, options) => (
     <div>
-      <label className="block text-xs font-semibold text-slate-700 mb-1.5">{label}</label>
+      <label className="block text-xs font-semibold text-slate-300 mb-1.5">{label}</label>
       <select name={name} value={form[name]} onChange={handle} className="field">
         <option value="">Not specified</option>
         {options.map(o => <option key={o.v ?? o} value={o.v ?? o}>{o.l ?? o}</option>)}
@@ -56,72 +56,43 @@ export default function RegisterPage() {
   )
 
   return (
-    <div className="min-h-screen flex bg-white">
+    <div className="min-h-screen hero-mesh flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Left panel */}
-      <div className="hidden lg:flex flex-col justify-between w-[44%] bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-900 p-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.2)_0%,transparent_60%)]" />
-
-        <Link to="/" className="flex items-center gap-2.5 relative z-10">
-          <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-            <Heart size={18} className="text-white fill-white" />
+      <div className="w-full max-w-md relative z-10">
+        <Link to="/" className="flex items-center justify-center gap-2.5 mb-8">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-teal-500/25">
+            <Activity size={20} className="text-slate-950 stroke-[2.5]" />
           </div>
-          <span className="font-bold text-white text-base">CardioXAI</span>
+          <span className="font-display font-bold text-xl text-white tracking-tight">PulseMind</span>
         </Link>
 
-        <div className="relative z-10">
-          <div className="flex gap-3 mb-8">
-            {STEPS.map((s, i) => (
-              <div key={s} className={`h-1.5 flex-1 rounded-full transition-all ${i <= step ? 'bg-blue-400' : 'bg-white/10'}`} />
-            ))}
-          </div>
-          <h2 className="font-serif font-bold text-4xl text-white mb-4 leading-tight italic">
-            Start your heart<br />health journey.
-          </h2>
-          <p className="text-blue-200 text-sm leading-relaxed max-w-xs">
-            Create a free account to save assessments, track risk trends over time, and download professional PDF reports.
-          </p>
-        </div>
-
-        <p className="text-blue-400 text-xs relative z-10">
-          © {new Date().getFullYear()} CardioXAI
-        </p>
-      </div>
-
-      {/* Right panel */}
-      <div className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12">
-
-        {/* Mobile logo */}
-        <div className="lg:hidden mb-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
-              <Heart size={18} className="text-white fill-white" />
-            </div>
-            <span className="font-bold text-blue-950 text-base">CardioXAI</span>
-          </Link>
-        </div>
-
-        <div className="max-w-sm w-full mx-auto lg:mx-0">
-          {/* Step pills */}
-          <div className="flex items-center gap-2 mb-8">
+        <div className="card p-7 sm:p-9 border-white/10">
+          {/* Step indicators */}
+          <div className="flex items-center gap-2 mb-7">
             {STEPS.map((s, i) => (
               <div key={s} className="flex items-center gap-2 flex-1">
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  i < step ? 'bg-green-500 text-white' : i === step ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-400'
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-all ${
+                  i < step
+                    ? 'bg-emerald-500 text-slate-950'
+                    : i === step
+                      ? 'bg-teal-400 text-slate-950 shadow-md shadow-teal-500/30'
+                      : 'bg-slate-800 text-slate-500'
                 }`}>
                   {i < step ? '✓' : i + 1}
                 </div>
-                <span className={`text-xs font-medium hidden sm:block ${i === step ? 'text-blue-700' : 'text-slate-400'}`}>{s}</span>
-                {i < STEPS.length - 1 && <div className={`flex-1 h-px ${i < step ? 'bg-green-300' : 'bg-slate-200'}`} />}
+                <span className={`text-xs font-medium hidden sm:block ${i === step ? 'text-teal-300' : 'text-slate-500'}`}>{s}</span>
+                {i < STEPS.length - 1 && <div className={`flex-1 h-px ${i < step ? 'bg-emerald-500/40' : 'bg-white/10'}`} />}
               </div>
             ))}
           </div>
 
-          <h1 className="font-bold text-2xl sm:text-3xl text-blue-950 mb-1">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-white mb-1">
             {step === 0 ? 'Create your account' : step === 1 ? 'Personal details' : 'Medical profile'}
           </h1>
-          <p className="text-slate-500 text-sm mb-8">
-            {step === 0 ? 'Set up your login credentials' : step === 1 ? 'Help us personalise your experience' : 'Optional — for more accurate insights'}
+          <p className="text-slate-400 text-sm mb-7">
+            {step === 0 ? 'Set up your PulseMind login credentials' : step === 1 ? 'Personalize your clinical dashboard' : 'Optional baseline details for better context'}
           </p>
 
           <form onSubmit={submit}>
@@ -131,23 +102,23 @@ export default function RegisterPage() {
                 custom={dir}
                 variants={slideVariants}
                 initial="enter" animate="center" exit="exit"
-                transition={{ duration: 0.25, ease: 'easeInOut' }}
+                transition={{ duration: 0.22, ease: 'easeInOut' }}
                 className="space-y-4"
               >
                 {step === 0 && (
                   <>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-3.5">
                       {field('firstName', 'First Name', 'text', 'Jane', { required: true })}
                       {field('lastName',  'Last Name',  'text', 'Doe',  { required: true })}
                     </div>
                     {field('email', 'Email', 'email', 'you@example.com', { required: true, autoComplete: 'email' })}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
                       <div className="relative">
                         <input name="password" type={showPw ? 'text' : 'password'} required autoComplete="new-password"
                           value={form.password} onChange={handle} placeholder="Min. 8 characters" className="field pr-10" />
                         <button type="button" onClick={() => setShowPw(v => !v)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-teal-300 transition-colors">
                           {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
                         </button>
                       </div>
@@ -167,8 +138,8 @@ export default function RegisterPage() {
                   <>
                     {select('bloodGroup', 'Blood Group', ['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(g => ({ v: g, l: g })))}
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Medical History <span className="text-slate-400 font-normal">(optional)</span>
+                      <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Medical History <span className="text-slate-500 font-normal">(optional)</span>
                       </label>
                       <textarea name="medicalHistory" value={form.medicalHistory} onChange={handle}
                         placeholder="Any relevant conditions, medications, or family history…"
@@ -180,7 +151,7 @@ export default function RegisterPage() {
             </AnimatePresence>
 
             {error && (
-              <div className="flex items-start gap-2.5 p-3 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm mt-5">
+              <div className="flex items-start gap-2.5 p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-sm mt-5">
                 <AlertCircle size={15} className="flex-shrink-0 mt-0.5" /> {error}
               </div>
             )}
@@ -193,7 +164,7 @@ export default function RegisterPage() {
               )}
               <button type="submit" disabled={loading} className="btn btn-primary flex-1 btn-lg">
                 {loading
-                  ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ? <span className="w-4 h-4 border-2 border-slate-900/30 border-t-slate-950 rounded-full animate-spin" />
                   : step < 2
                     ? <>Continue <ChevronRight size={16} /></>
                     : <>Create Account <ArrowRight size={16} /></>
@@ -202,9 +173,9 @@ export default function RegisterPage() {
             </div>
           </form>
 
-          <p className="text-center text-sm text-slate-500 mt-6">
+          <p className="text-center text-sm text-slate-400 mt-6">
             Already have an account?{' '}
-            <Link to="/login" className="text-blue-600 font-semibold hover:text-blue-800 transition-colors">Sign in</Link>
+            <Link to="/login" className="text-teal-300 font-semibold hover:text-teal-200 transition-colors">Sign in</Link>
           </p>
         </div>
       </div>
